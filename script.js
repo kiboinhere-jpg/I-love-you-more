@@ -8,7 +8,7 @@ function createHeart() {
     const heart = document.createElement('div');
     heart.classList.add('heart');
     heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
-    
+
     const startLeft = Math.random() * 100;
     const size = Math.random() * (40 - 15) + 15;
     const duration = Math.random() * (12 - 6) + 6;
@@ -26,10 +26,10 @@ function createHeart() {
 
 // Function to create floating neon text
 function createFloatingText() {
-    const texts = ["AKU SAYANG KAMU SIAUU SI", "CANTIKKU", "SAYANG"];
+    const texts = ["I LOVE YOU MORE", "CANTIKKU", "SAYANGKU"];
     const textElement = document.createElement('div');
     textElement.classList.add('text-line');
-    
+
     if (Math.random() > 0.4) {
         textElement.classList.add('glow-intense');
     }
@@ -74,14 +74,14 @@ function startContentGeneration() {
 // Landing Screen Trigger
 qrEntry.addEventListener('click', () => {
     landingScreen.classList.add('hidden');
-    
+
     // Play music
     music.play().catch(e => console.log("Audio play failed:", e));
-    
+
     startContentGeneration();
-    
+
     // Initial burst
-    for(let i=0; i<15; i++) {
+    for (let i = 0; i < 15; i++) {
         setTimeout(createFloatingText, i * 100);
     }
 });
@@ -91,7 +91,7 @@ document.addEventListener('click', (e) => {
     if (!landingScreen.classList.contains('hidden')) return;
 
     if (music.paused) {
-        music.play().catch(() => {});
+        music.play().catch(() => { });
     }
 
     const heart = document.createElement('div');
